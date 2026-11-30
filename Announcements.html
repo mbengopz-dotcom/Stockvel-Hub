@@ -1,0 +1,199 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockvel Hub | Announcements</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f4e9;
+  color: #174936;
+  margin: 0;
+  padding: 18px;
+}
+header {
+  background: #174936;
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  border-bottom: 5px solid #c5a44d;
+}
+section {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 16px;
+  border: 1px solid #ddd;
+}
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #174936;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px 0;
+  width: 100%;
+  cursor: pointer;
+}
+.secondary {
+  background: #e8dfc5;
+  color: #174936;
+}
+.delete { background: #943c35; }
+article {
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+small { color: #666; }
+a { color: #174936; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Stockvel Hub</h1>
+<p>Together we grow. Together we prosper.</p>
+<p>Announcement Manager · TEST ONLY</p>
+</header>
+
+<section>
+<h2>Create announcement</h2>
+
+<label for="title">Announcement title</label>
+<input id="title" placeholder="Enter fictional title">
+
+<label for="message">Message</label>
+<textarea id="message" rows="5"
+placeholder="Write a fictional test announcement">
+</textarea>
+
+<button onclick="save(true)">Simulate publishing</button>
+<button class="secondary" onclick="save(false)">
+Save test draft
+</button>
+
+<p id="status" role="status"></p>
+</section>
+
+<section>
+<h2>Existing announcements</h2>
+<div id="list"></div>
+</section>
+
+<section>
+<p>Fictional preview only. No database changes,
+real notifications, registrations or payments.</p>
+<a href="index.html">Return to homepage</a>
+</section>
+
+<script>
+let announcements = [
+  {
+    title: "Welcome to Stockvel Hub",
+    message: "Fictional welcome announcement.",
+    published: true
+  },
+  {
+    title: "Administrator draft",
+    message: "Fictional draft announcement.",
+    published: false
+  }
+];
+
+let editing = -1;
+
+function save(published) {
+  const title = document.getElementById("title").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!title || !message) {
+    document.getElementById("status").textContent =
+      "Please complete both fields.";
+    return;
+  }
+
+  const item = { title, message, published };
+
+  if (editing >= 0) {
+    announcements[editing] = item;
+  } else {
+    announcements.unshift(item);
+  }
+
+  editing = -1;
+  document.getElementById("title").value = "";
+  document.getElementById("message").value = "";
+  document.getElementById("status").textContent =
+    published ? "Test publishing successful!" :
+    "Test draft saved!";
+
+  render();
+}
+
+function edit(i) {
+  editing = i;
+  document.getElementById("title").value =
+    announcements[i].title;
+  document.getElementById("message").value =
+    announcements[i].message;
+  window.scrollTo(0, 0);
+}
+
+function removeItem(i) {
+  if (confirm("Delete this fictional announcement?")) {
+    announcements.splice(i, 1);
+    editing = -1;
+    document.getElementById("title").value = "";
+    document.getElementById("message").value = "";
+    render();
+  }
+}
+
+function render() {
+  const list = document.getElementById("list");
+  list.replaceChildren();
+
+  announcements.forEach((item, i) => {
+    const article = document.createElement("article");
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    const status = document.createElement("small");
+    status.textContent = item.published ?
+      "Published (simulation)" : "Draft";
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.onclick = () => edit(i);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "delete";
+    deleteButton.onclick = () => removeItem(i);
+
+    article.append(title, message, status,
+      editButton, deleteButton);
+    list.append(article);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
