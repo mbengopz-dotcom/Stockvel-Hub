@@ -32,4 +32,23 @@ document.getElementById('joinform').addEventListener('submit',function(e){e.prev
 function adminTab(btn,id){let parent=btn.closest('.card');parent.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['membersDemo','paymentsDemo','auditDemo'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');}
 function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
 </script>
-</body></html>
+<section style="background:#f7f4e9;padding:24px;text-align:center;">
+  <h2 style="color:#174936;">Stockvel Hub Access</h2>
+  <p>Test environment only</p>
+
+  <div style="display:grid;gap:12px;max-width:500px;margin:auto;">
+
+    <a href="registration-test.html" style="background:#174936;color:white;padding:15px;border-radius:10px;text-decoration:none;">
+      Test Registration
+    </a>
+
+    <a href="member-portal-test.html" style="background:#174936;color:white;padding:15px;border-radius:10px;text-decoration:none;">
+      Member Login
+    </a>
+
+    <a href="admin-test.html" style="background:#c5a34e;color:#174936;padding:15px;border-radius:10px;text-decoration:none;">
+      Administrator Login
+    </a>
+
+  </div>
+</section></body></html>
